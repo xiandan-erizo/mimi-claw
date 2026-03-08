@@ -1,0 +1,184 @@
+/* 
+  Pure CSS Lobster Theme for Mimi-Claw 
+  Variables for colors and sizes
+*/
+:root {
+  --lobster-red: #ff4747;
+  --lobster-dark: #c92a2a;
+  --lobster-shadow: rgba(0, 0, 0, 0.3);
+  --lobster-eye: #1a1a1a;
+  
+  --pet-size: 150px;
+}
+
+/* Base Pet Container */
+.pet-character {
+  width: var(--pet-size);
+  height: var(--pet-size);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 10px 10px var(--lobster-shadow));
+  transition: all 0.3s ease-in-out;
+}
+
+/* The Body */
+.lobster-body {
+  width: 80px;
+  height: 100px;
+  background: radial-gradient(circle at 30% 30%, #ff7b7b, var(--lobster-red));
+  border-radius: 40px 40px 30px 30px;
+  position: relative;
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 15px;
+}
+
+/* Eyes */
+.lobster-eyes {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  top: -10px;
+}
+
+.eye {
+  width: 15px;
+  height: 15px;
+  background: var(--lobster-eye);
+  border-radius: 50%;
+  position: relative;
+}
+
+.eye::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Claws */
+.lobster-claws {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.claw {
+  width: 45px;
+  height: 55px;
+  background: var(--lobster-dark);
+  border-radius: 50%;
+  position: absolute;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transform-origin: bottom center;
+}
+
+.claw.left {
+  left: -35px;
+  transform: rotate(-30deg);
+}
+
+.claw.right {
+  right: -35px;
+  transform: rotate(30deg);
+}
+
+/* Tail */
+.lobster-tail {
+  position: absolute;
+  bottom: -20px;
+  width: 60px;
+  height: 30px;
+  background: var(--lobster-dark);
+  border-radius: 50% 50% 50% 50% / 100% 100% 0 0;
+  transform: rotate(180deg);
+  z-index: 1;
+}
+
+/* --- States Animations --- */
+
+/* Idle State - gentle floating */
+.state-idle .pet-character {
+  animation: float 3s ease-in-out infinite;
+}
+
+.state-idle .claw.left {
+  animation: waveLeft 3s ease-in-out infinite;
+}
+
+.state-idle .claw.right {
+  animation: waveRight 3s ease-in-out infinite;
+}
+
+/* Thinking State - spinning and thinking */
+.state-thinking .pet-character {
+  animation: float 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+}
+
+.state-thinking .lobster-body {
+  background: radial-gradient(circle at 30% 30%, #ffd0d0, var(--lobster-red));
+}
+
+.state-thinking .claw {
+  transform-origin: bottom center;
+  animation: tap 0.5s linear infinite alternate;
+}
+
+/* Excited State - bouncing rapidly */
+.state-excited .pet-character {
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+.state-excited .claw.left {
+  animation: waveLeft 0.3s ease-in-out infinite alternate;
+}
+
+.state-excited .claw.right {
+  animation: waveRight 0.3s ease-in-out infinite alternate;
+}
+
+.state-excited .eye {
+  height: 10px;
+  border-radius: 10px 10px 0 0;
+  margin-top: 5px;
+}
+
+/* Keyframes */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes waveLeft {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes waveRight {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0) scaleY(0.95); }
+  100% { transform: translateY(-30px) scaleY(1.05); }
+}
+
+@keyframes tap {
+  0% { transform: rotate(30deg) translateY(0); }
+  100% { transform: rotate(10deg) translateY(-5px); }
+}

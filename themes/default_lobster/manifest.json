@@ -1,0 +1,21 @@
+{
+  "id": "default_lobster",
+  "name": "Default Lobster",
+  "version": "1.0.0",
+  "renderer": "css",
+  "entry": {
+    "css": "style.css",
+    "html": "fragment.html"
+  },
+  "stateMap": {
+    "idle": "state-idle",
+    "thinking": "state-thinking",
+    "speaking": "state-excited",
+    "excited": "state-excited",
+    "error": "state-idle"
+  },
+  "capabilities": {
+    "bubble": true,
+    "pointerEvents": false
+  }
+}
